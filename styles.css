@@ -1,0 +1,200 @@
+:root {
+  --ink: #f4e9f2;
+  --muted: rgba(244, 233, 242, 0.52);
+  --line: rgba(244, 233, 242, 0.14);
+  --pink: #ff6fae;
+  --gold: #ffcf8a;
+  --bg: #07050c;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+#stage:active { cursor: grabbing; }
+
+/* soft cinematic edge falloff */
+.veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 85% at 50% 42%, rgba(0, 0, 0, 0) 42%, rgba(4, 2, 8, 0.72) 100%);
+}
+
+.hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hud-top {
+  top: 0;
+  padding: clamp(20px, 4vh, 44px) clamp(20px, 4vw, 52px);
+}
+
+.kicker {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(28px, 4.4vw, 46px);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+.title em {
+  font-style: italic;
+  color: var(--pink);
+}
+
+.hud-bottom {
+  bottom: 0;
+  padding: 0 clamp(16px, 4vw, 52px) calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  transition: opacity 0.5s ease;
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 860px;
+  pointer-events: auto;
+}
+
+.chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(244, 233, 242, 0.78);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1;
+  padding: 9px 15px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+.chip:hover {
+  color: #fff;
+  border-color: rgba(255, 111, 174, 0.5);
+  background: rgba(255, 111, 174, 0.1);
+  transform: translateY(-1px);
+}
+.chip:focus-visible {
+  outline: 2px solid rgba(255, 111, 174, 0.7);
+  outline-offset: 2px;
+}
+.chip[aria-pressed="true"] {
+  color: #1a0510;
+  background: var(--pink);
+  border-color: var(--pink);
+}
+
+.caption {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(96px, 17vh, 168px);
+  transform: translate(-50%, 10px);
+  text-align: center;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.caption.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.caption-word {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(24px, 3.6vw, 38px);
+  color: #fff;
+  text-shadow: 0 0 26px rgba(255, 111, 174, 0.55);
+}
+.caption-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+.loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.noscript {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .hint { display: none; }
+  .title { font-size: 30px; }
+  .chip { font-size: 14px; padding: 8px 13px 9px; }
+  .caption { bottom: clamp(110px, 20vh, 190px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption, .chip, .loader { transition: none; }
+}

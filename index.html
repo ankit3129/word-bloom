@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>a bloom of names</title>
+<meta name="description" content="A 3D bloom made only of words." />
+<meta name="theme-color" content="#07050c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+
+  <header class="hud hud-top">
+    <p class="kicker">eight names, one bloom</p>
+    <h1 class="title">a bloom<br /><em>of names</em></h1>
+  </header>
+
+  <div class="caption" id="caption" aria-live="polite">
+    <span class="caption-word" id="captionWord"></span>
+    <span class="caption-hint">tap the name again to let go</span>
+  </div>
+
+  <footer class="hud hud-bottom">
+    <p class="hint" id="hint">drag to turn · scroll to zoom · tap a name</p>
+    <nav class="words" id="words" aria-label="Names in the bloom"></nav>
+  </footer>
+
+  <div class="loader" id="loader"><span>growing the bloom</span></div>
+
+  <noscript><p class="noscript">This page needs JavaScript to draw the 3D bloom.</p></noscript>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

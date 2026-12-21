@@ -2,7 +2,11 @@
 
 A 3D flower made only of words.
 
+**Live site:** <https://ankit3129.github.io/word-bloom/>
+
 Eight names — chellakutty, cutu pie, lemon chamootie, busu, bubu, monkey, sunshine, coco — each become one glowing petal in a point-cloud bloom. Every petal is built from thousands of tiny points sampled from the letters, shaped into a curved 3D ribbon.
+
+![The bloom](https://ankit3129.github.io/word-bloom/preview.jpg)
 
 ## Try it
 
